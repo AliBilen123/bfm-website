@@ -75,7 +75,7 @@
     "plans": {
       "once": {
         "title": "1x per week",
-        "price": "95",
+        "price": "100",
         "features": [
           "1 session per week",
           "Individual study plan",
@@ -85,7 +85,7 @@
       },
       "twice": {
         "title": "2x per week",
-        "price": "165",
+        "price": "170",
         "features": [
           "2 sessions per week",
           "Individual study plan",

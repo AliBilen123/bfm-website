@@ -75,7 +75,7 @@
     "plans": {
       "once": {
         "title": "Haftada 1 kez",
-        "price": "95",
+        "price": "100",
         "features": [
           "Haftada 1 ders",
           "Bireysel çalışma planı",
@@ -85,7 +85,7 @@
       },
       "twice": {
         "title": "Haftada 2 kez",
-        "price": "165",
+        "price": "170",
         "features": [
           "Haftada 2 ders",
           "Bireysel çalışma planı",

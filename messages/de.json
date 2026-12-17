@@ -75,7 +75,7 @@
     "plans": {
       "once": {
         "title": "1x pro Woche",
-        "price": "95",
+        "price": "100",
         "features": [
           "1 Sitzung pro Woche",
           "Individueller Lernplan",
@@ -85,7 +85,7 @@
       },
       "twice": {
         "title": "2x pro Woche",
-        "price": "165",
+        "price": "170",
         "features": [
           "2 Sitzungen pro Woche",
           "Individueller Lernplan",

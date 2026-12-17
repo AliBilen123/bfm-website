@@ -34,7 +34,7 @@ export default async function Home({
       image: "https://bfm-muehlacker.de/images/team.jpg",
       telephone: "+491743889692",
       email: "info@bfm-muehlacker.de",
-      priceRange: "95–220 € / Monat",
+      priceRange: "100–220 € / Monat",
       address: {
         "@type": "PostalAddress",
         streetAddress: "Philipp-Bauer-Weg 2",
