@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import { useTranslations, useLocale } from "next-intl";
 import Image from "next/image";
 import Link from "next/link";
+import Flag from "./Flag";
 
 const navLinks = [
   { key: "about", href: "#about" },
@@ -15,11 +16,11 @@ const navLinks = [
 ];
 
 const languages = [
-  { code: "de", flag: "🇩🇪", label: "DE" },
-  { code: "en", flag: "🇬🇧", label: "EN" },
-  { code: "tr", flag: "🇹🇷", label: "TR" },
-  { code: "ar", flag: "🇸🇦", label: "AR" },
-  { code: "ru", flag: "🇷🇺", label: "RU" },
+  { code: "de", label: "DE" },
+  { code: "en", label: "EN" },
+  { code: "tr", label: "TR" },
+  { code: "ar", label: "AR" },
+  { code: "ru", label: "RU" },
 ] as const;
 
 export default function Navbar() {
@@ -100,7 +101,7 @@ export default function Navbar() {
                 aria-expanded={langOpen}
                 className="flex items-center gap-1.5 rounded-full border border-primary/20 px-3 py-1.5 text-sm font-semibold text-primary hover:bg-primary/5 transition-colors"
               >
-                <span className="text-base">{currentLang.flag}</span>
+                <Flag code={currentLang.code} />
                 <span>{currentLang.label}</span>
                 <svg
                   className={`w-3.5 h-3.5 transition-transform ${langOpen ? "rotate-180" : ""}`}
@@ -130,7 +131,7 @@ export default function Navbar() {
                           : "text-gray-700 hover:bg-gray-50"
                       }`}
                     >
-                      <span className="text-base">{lang.flag}</span>
+                      <Flag code={lang.code} />
                       <span>{lang.label}</span>
                     </Link>
                   ))}
