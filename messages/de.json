@@ -65,6 +65,52 @@
       ]
     }
   },
+  "quiz": {
+    "sectionTitle": "Welche Nachhilfe passt zu Ihrem Kind?",
+    "subtitle": "Drei kurze Fragen — und Sie wissen, welches Paket am besten passt.",
+    "step": "Frage {current} von {total}",
+    "back": "Zurück",
+    "restart": "Neu starten",
+    "grade": {
+      "question": "In welcher Klasse ist Ihr Kind?",
+      "options": {
+        "primary": "Grundschule (Klasse 1–4)",
+        "lower": "Klasse 5–7",
+        "middle": "Klasse 8–10",
+        "upper": "Oberstufe / Abitur",
+        "vocational": "Berufsschule / Ausbildung"
+      }
+    },
+    "goal": {
+      "question": "Was ist das wichtigste Ziel?",
+      "options": {
+        "grades": "Noten verbessern",
+        "exam": "Abschlussprüfung bestehen",
+        "gaps": "Größere Lücken schließen",
+        "application": "Bewerbung / Ausbildungsplatz"
+      }
+    },
+    "subjects": {
+      "question": "In wie vielen Fächern braucht Ihr Kind Unterstützung?",
+      "options": {
+        "one": "1 Fach",
+        "two": "2 Fächer",
+        "three": "3 oder mehr Fächer"
+      }
+    },
+    "result": {
+      "title": "Unsere Empfehlung",
+      "reasons": {
+        "once": "Ideal, um gezielt in einem Fach aufzuholen und die Noten Schritt für Schritt zu verbessern.",
+        "twice": "Regelmäßige Unterstützung, damit Ihr Kind dranbleibt — perfekt für mehrere Fächer oder eine anstehende Prüfung.",
+        "thrice": "Intensive Begleitung, um größere Lücken in mehreren Fächern zügig zu schließen — mit dem besten Preis pro Termin.",
+        "coaching": "Wir helfen bei Bewerbungsunterlagen, Anschreiben und der Vorbereitung auf Vorstellungsgespräche."
+      },
+      "cta": "Kostenlosen Schnuppertag anfragen",
+      "note": "Unverbindlich — den passenden Umfang besprechen wir gemeinsam beim Schnuppertag.",
+      "message": "Hallo, wir interessieren uns für einen kostenlosen Schnuppertag. Laut Quiz passt für uns: {plan}."
+    }
+  },
   "pricing": {
     "sectionTitle": "Unsere Preise",
     "subtitle": "Transparent und fair — je häufiger, desto günstiger.",
@@ -105,7 +151,20 @@
         ]
       }
     },
-    "currency": "€"
+    "currency": "€",
+    "calc": {
+      "perSession": "≈ {price} € pro Termin",
+      "perSessionNote": "Preis pro Termin rechnerisch bei durchschnittlich 4,3 Wochen pro Monat.",
+      "message": "Hallo, wir interessieren uns für Nachhilfe {plan} (ab {price} € / Monat) und würden gern einen kostenlosen Schnuppertag vereinbaren.",
+      "messageBut": "Wir haben voraussichtlich Anspruch auf Bildung und Teilhabe (BuT).",
+      "butBadge": "Bildung und Teilhabe",
+      "butQuestion": "Beziehen Sie Bürgergeld, Wohngeld oder Kinderzuschlag?",
+      "yes": "Ja",
+      "no": "Nein",
+      "butYes": "Dann können die Kosten für die Nachhilfe über Bildung und Teilhabe (BuT) übernommen werden. Wir sind anerkannter Anbieter für öffentlich geförderte Nachhilfe und beraten Sie gern zum Ablauf.",
+      "butNo": "Kein Problem — beim kostenlosen Schnuppertag finden wir gemeinsam das passende Paket. Sie können jederzeit zum Monatsende wechseln oder kündigen.",
+      "butCta": "Beratung zur Kostenübernahme anfragen"
+    }
   },
   "reviews": {
     "sectionTitle": "Das sagen Eltern und Schüler",

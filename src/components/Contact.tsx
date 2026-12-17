@@ -1,10 +1,11 @@
 "use client";
 
-import { useState, FormEvent } from "react";
+import { useEffect, useRef, useState, FormEvent } from "react";
 import { useTranslations, useLocale } from "next-intl";
 import MapEmbed from "@/components/MapEmbed";
 import TrialDatePicker from "@/components/TrialDatePicker";
 import { track } from "@/lib/analytics";
+import { PREFILL_EVENT, Prefill } from "@/lib/prefill";
 
 export default function Contact() {
   const t = useTranslations("contact");
@@ -12,6 +13,25 @@ export default function Contact() {
   const [submitted, setSubmitted] = useState(false);
   const [error, setError] = useState(false);
   const [trialDate, setTrialDate] = useState("");
+  const subjectRef = useRef<HTMLInputElement>(null);
+  const messageRef = useRef<HTMLTextAreaElement>(null);
+  const lastPrefill = useRef<Prefill>({});
+
+  // Vorausfüllen aus Quiz / Preisrechner — nur leere oder selbst vorausgefüllte Felder,
+  // eigene Eingaben des Nutzers bleiben stehen
+  useEffect(() => {
+    const fill = (el: HTMLInputElement | HTMLTextAreaElement | null, prev?: string, next?: string) => {
+      if (el && next && (!el.value || el.value === prev)) el.value = next;
+    };
+    const onPrefill = (e: Event) => {
+      const p = (e as CustomEvent<Prefill>).detail;
+      fill(subjectRef.current, lastPrefill.current.subject, p.subject);
+      fill(messageRef.current, lastPrefill.current.message, p.message);
+      lastPrefill.current = p;
+    };
+    window.addEventListener(PREFILL_EVENT, onPrefill);
+    return () => window.removeEventListener(PREFILL_EVENT, onPrefill);
+  }, []);
 
   async function handleSubmit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
@@ -104,6 +124,7 @@ export default function Contact() {
                 <label htmlFor="cf-subject" className="sr-only">{t("form.subject")}</label>
                 <input
                   id="cf-subject"
+                  ref={subjectRef}
                   type="text"
                   name="subject"
                   placeholder={t("form.subject")}
@@ -114,6 +135,7 @@ export default function Contact() {
                 <label htmlFor="cf-message" className="sr-only">{t("form.message")}</label>
                 <textarea
                   id="cf-message"
+                  ref={messageRef}
                   name="message"
                   required
                   rows={5}

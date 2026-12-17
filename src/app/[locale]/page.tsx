@@ -3,6 +3,7 @@ import Hero from "@/components/Hero";
 import TrialBanner from "@/components/TrialBanner";
 import AboutUs from "@/components/AboutUs";
 import Services from "@/components/Services";
+import Quiz from "@/components/Quiz";
 import Pricing from "@/components/Pricing";
 import Reviews from "@/components/Reviews";
 import Partners from "@/components/Partners";
@@ -79,6 +80,7 @@ export default async function Home({
       <TrialBanner />
       <ScrollReveal><AboutUs /></ScrollReveal>
       <ScrollReveal><Services /></ScrollReveal>
+      <ScrollReveal><Quiz /></ScrollReveal>
       <ScrollReveal><Pricing /></ScrollReveal>
       <ScrollReveal><Reviews /></ScrollReveal>
       <ScrollReveal><Partners /></ScrollReveal>

@@ -8,13 +8,56 @@ const TRIAL_WEEKDAYS = [1, 3, 4];
 const SLOTS_VISIBLE = 6;
 const SLOTS_MORE = 6;
 
+/**
+ * Pausen ohne Schnuppertermine, als [Monat, Tag] bis [Monat, Tag] — gilt jedes Jahr.
+ * Weitere Ferien einfach ergänzen; ein Zeitraum darf über den Jahreswechsel gehen.
+ */
+const BREAKS: [[number, number], [number, number]][] = [
+  [[12, 24], [1, 6]], // Weihnachtspause
+];
+
+/** Ostersonntag (Gauß/Meeus) — Grundlage für die beweglichen Feiertage */
+function easterSunday(year: number) {
+  const a = year % 19, b = Math.floor(year / 100), c = year % 100;
+  const d = Math.floor(b / 4), e = b % 4, f = Math.floor((b + 8) / 25);
+  const g = Math.floor((b - f + 1) / 3), h = (19 * a + b - d - g + 15) % 30;
+  const i = Math.floor(c / 4), k = c % 4, l = (32 + 2 * e + 2 * i - h - k) % 7;
+  const m = Math.floor((a + 11 * h + 22 * l) / 451);
+  const month = Math.floor((h + l - 7 * m + 114) / 31);
+  const day = ((h + l - 7 * m + 114) % 31) + 1;
+  return new Date(year, month - 1, day, 12);
+}
+
+/** Gesetzliche Feiertage in Baden-Württemberg als "M-T" */
+function holidaysBW(year: number) {
+  const easter = easterSunday(year);
+  const rel = (days: number) => {
+    const x = new Date(easter);
+    x.setDate(x.getDate() + days);
+    return `${x.getMonth() + 1}-${x.getDate()}`;
+  };
+  return new Set([
+    "1-1", "1-6", "5-1", "10-3", "11-1", "12-25", "12-26",
+    rel(-2), rel(1), rel(39), rel(50), rel(60), // Karfreitag, Ostermontag, Himmelfahrt, Pfingstmontag, Fronleichnam
+  ]);
+}
+
+function isClosed(d: Date) {
+  const md = (d.getMonth() + 1) * 100 + d.getDate();
+  const inBreak = BREAKS.some(([[fm, fd], [tm, td]]) => {
+    const from = fm * 100 + fd, to = tm * 100 + td;
+    return from <= to ? md >= from && md <= to : md >= from || md <= to;
+  });
+  return inBreak || holidaysBW(d.getFullYear()).has(`${d.getMonth() + 1}-${d.getDate()}`);
+}
+
 export function nextTrialDates(count: number): Date[] {
   const dates: Date[] = [];
   const d = new Date();
   d.setHours(12, 0, 0, 0);
   d.setDate(d.getDate() + 1); // frühestens morgen
   while (dates.length < count) {
-    if (TRIAL_WEEKDAYS.includes(d.getDay())) dates.push(new Date(d));
+    if (TRIAL_WEEKDAYS.includes(d.getDay()) && !isClosed(d)) dates.push(new Date(d));
     d.setDate(d.getDate() + 1);
   }
   return dates;

@@ -1,11 +1,24 @@
 "use client";
 
+import { useState } from "react";
 import { useTranslations } from "next-intl";
+import { AnimatePresence, motion } from "framer-motion";
+import { prefillContact } from "@/lib/prefill";
 
 const planKeys = ["once", "twice", "thrice"] as const;
+const PER_WEEK = { once: 1, twice: 2, thrice: 3 } as const;
+const WEEKS_PER_MONTH = 52 / 12;
 
 export default function Pricing() {
   const t = useTranslations("pricing");
+  const [but, setBut] = useState<boolean | null>(null);
+
+  function request(key: (typeof planKeys)[number]) {
+    const message =
+      t("calc.message", { plan: t(`plans.${key}.title`), price: t(`plans.${key}.price`) }) +
+      (but ? " " + t("calc.messageBut") : "");
+    prefillContact({ message });
+  }
 
   return (
     <section id="pricing" className="py-20 bg-white">
@@ -49,6 +62,11 @@ export default function Pricing() {
                   <span className="text-sm text-gray-500">
                     {" "}{t("perMonth")}
                   </span>
+                  <p className="mt-1 text-sm font-medium text-accent-dark">
+                    {t("calc.perSession", {
+                      price: Math.round(Number(t(`plans.${key}.price`)) / (PER_WEEK[key] * WEEKS_PER_MONTH)),
+                    })}
+                  </p>
                 </div>
 
                 <ul className="space-y-3 mb-8">
@@ -75,6 +93,10 @@ export default function Pricing() {
                 <a
                   href="#contact"
                   data-cta={`pricing_${key}`}
+                  onClick={(e) => {
+                    e.preventDefault();
+                    request(key);
+                  }}
                   className={`block w-full text-center rounded-full py-3 font-semibold transition-colors ${
                     isPopular
                       ? "bg-accent text-white hover:bg-accent-dark"
@@ -86,6 +108,58 @@ export default function Pricing() {
               </div>
             );
           })}
+        </div>
+        <p className="mt-6 text-center text-xs text-gray-400">{t("calc.perSessionNote")}</p>
+
+        {/* Bildung und Teilhabe */}
+        <div className="mx-auto mt-12 max-w-3xl rounded-2xl border border-emerald-200 bg-gradient-to-br from-emerald-50 to-white p-6 sm:p-8">
+          <div className="flex flex-col sm:flex-row sm:items-center gap-4 sm:justify-between">
+            <div>
+              <p className="text-xs font-bold uppercase tracking-wider text-emerald-700">{t("calc.butBadge")}</p>
+              <p className="mt-1 font-semibold text-primary">{t("calc.butQuestion")}</p>
+            </div>
+            <div className="flex shrink-0 gap-2" role="radiogroup" aria-label={t("calc.butQuestion")}>
+              {([true, false] as const).map((v) => (
+                <button
+                  key={String(v)}
+                  type="button"
+                  role="radio"
+                  aria-checked={but === v}
+                  onClick={() => setBut(v)}
+                  className={`rounded-full px-5 py-2 text-sm font-semibold transition ${
+                    but === v
+                      ? "bg-emerald-600 text-white shadow"
+                      : "bg-white text-gray-700 ring-1 ring-gray-200 hover:ring-emerald-400"
+                  }`}
+                >
+                  {v ? t("calc.yes") : t("calc.no")}
+                </button>
+              ))}
+            </div>
+          </div>
+          <AnimatePresence initial={false}>
+            {but !== null && (
+              <motion.div
+                key={String(but)}
+                initial={{ opacity: 0, height: 0 }}
+                animate={{ opacity: 1, height: "auto" }}
+                exit={{ opacity: 0, height: 0 }}
+                className="overflow-hidden"
+              >
+                <p className="pt-4 text-sm text-gray-700">{but ? t("calc.butYes") : t("calc.butNo")}</p>
+                {but && (
+                  <button
+                    type="button"
+                    data-cta="pricing_but"
+                    onClick={() => prefillContact({ message: t("calc.messageBut") })}
+                    className="mt-4 rounded-full bg-emerald-600 px-6 py-2.5 text-sm font-semibold text-white hover:bg-emerald-700 transition-colors"
+                  >
+                    {t("calc.butCta")}
+                  </button>
+                )}
+              </motion.div>
+            )}
+          </AnimatePresence>
         </div>
       </div>
     </section>

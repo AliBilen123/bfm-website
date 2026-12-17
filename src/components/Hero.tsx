@@ -3,9 +3,11 @@
 import { useTranslations } from "next-intl";
 import Image from "next/image";
 import AnimatedCounter from "@/components/AnimatedCounter";
+import { REVIEW_AVERAGE, REVIEW_COUNT } from "@/lib/reviews";
 
 export default function Hero() {
   const t = useTranslations("hero");
+  const tr = useTranslations("reviews");
   const stats = [
     { target: 70, suffix: "+", label: t("stats.students") },
     { target: 5, suffix: "+", label: t("stats.years") },
@@ -46,13 +48,31 @@ export default function Hero() {
           <p className="text-lg sm:text-xl text-white/90 max-w-xl mx-auto lg:mx-0 mb-10">
             {t("subtitle")}
           </p>
-          <a
-            href="#contact"
-            data-cta="hero"
-            className="inline-block rounded-full bg-white px-8 py-4 text-lg font-bold text-primary shadow-lg hover:scale-105 transition-transform"
-          >
-            {t("cta")}
-          </a>
+          <div className="flex flex-col sm:flex-row items-center lg:items-center justify-center lg:justify-start gap-5">
+            <a
+              href="#contact"
+              data-cta="hero"
+              className="inline-block rounded-full bg-white px-8 py-4 text-lg font-bold text-primary shadow-lg hover:scale-105 transition-transform"
+            >
+              {t("cta")}
+            </a>
+            {/* Google-Bewertung — stärkstes Argument direkt sichtbar */}
+            <a
+              href="#reviews"
+              data-cta="hero_reviews"
+              className="group flex items-center gap-3 rounded-2xl bg-white/10 px-4 py-2.5 ring-1 ring-white/25 backdrop-blur-sm transition hover:bg-white/20"
+            >
+              <span className="text-2xl font-extrabold text-white">
+                {REVIEW_AVERAGE.toLocaleString("de-DE", { minimumFractionDigits: 1 })}
+              </span>
+              <span className="text-left leading-tight">
+                <span className="block text-amber-400 tracking-wider" aria-hidden="true">★★★★★</span>
+                <span className="block text-xs text-white/85 group-hover:text-white">
+                  {tr("summary", { count: REVIEW_COUNT })}
+                </span>
+              </span>
+            </a>
+          </div>
 
           {/* Stats */}
           <div className="mt-12 flex flex-wrap justify-center lg:justify-start gap-8 sm:gap-12">

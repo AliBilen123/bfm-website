@@ -65,6 +65,52 @@
       ]
     }
   },
+  "quiz": {
+    "sectionTitle": "Which tutoring fits your child?",
+    "subtitle": "Three quick questions — and you'll know which package suits best.",
+    "step": "Question {current} of {total}",
+    "back": "Back",
+    "restart": "Start over",
+    "grade": {
+      "question": "What grade is your child in?",
+      "options": {
+        "primary": "Primary school (grades 1–4)",
+        "lower": "Grades 5–7",
+        "middle": "Grades 8–10",
+        "upper": "Upper school / Abitur",
+        "vocational": "Vocational school / apprenticeship"
+      }
+    },
+    "goal": {
+      "question": "What is the main goal?",
+      "options": {
+        "grades": "Improve grades",
+        "exam": "Pass final exams",
+        "gaps": "Close bigger gaps",
+        "application": "Job or apprenticeship application"
+      }
+    },
+    "subjects": {
+      "question": "How many subjects does your child need help with?",
+      "options": {
+        "one": "1 subject",
+        "two": "2 subjects",
+        "three": "3 or more subjects"
+      }
+    },
+    "result": {
+      "title": "Our recommendation",
+      "reasons": {
+        "once": "Ideal for catching up in one subject and improving grades step by step.",
+        "twice": "Regular support so your child keeps on track — perfect for several subjects or an upcoming exam.",
+        "thrice": "Intensive support to quickly close bigger gaps in several subjects — with the best price per session.",
+        "coaching": "We help with application documents, cover letters and preparing for job interviews."
+      },
+      "cta": "Request a free trial session",
+      "note": "No obligation — we'll discuss the right amount together at the trial session.",
+      "message": "Hello, we are interested in a free trial session. According to the quiz, this fits us: {plan}."
+    }
+  },
   "pricing": {
     "sectionTitle": "Our Pricing",
     "subtitle": "Transparent and fair — the more often, the better the value.",
@@ -105,7 +151,20 @@
         ]
       }
     },
-    "currency": "€"
+    "currency": "€",
+    "calc": {
+      "perSession": "≈ €{price} per session",
+      "perSessionNote": "Price per session calculated with an average of 4.3 weeks per month.",
+      "message": "Hello, we are interested in tutoring {plan} (from €{price} / month) and would like to arrange a free trial session.",
+      "messageBut": "We are probably entitled to Education and Participation benefits (BuT).",
+      "butBadge": "Education and Participation (BuT)",
+      "butQuestion": "Do you receive Bürgergeld, housing benefit or child supplement?",
+      "yes": "Yes",
+      "no": "No",
+      "butYes": "Then the tutoring costs can be covered by the Education and Participation package (BuT). We are a recognised provider of publicly funded tutoring and are happy to advise you on the process.",
+      "butNo": "No problem — at the free trial session we'll find the right package together. You can switch or cancel at the end of any month.",
+      "butCta": "Ask about cost coverage"
+    }
   },
   "reviews": {
     "sectionTitle": "What parents and students say",

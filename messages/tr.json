@@ -65,6 +65,52 @@
       ]
     }
   },
+  "quiz": {
+    "sectionTitle": "Çocuğunuza hangi özel ders uygun?",
+    "subtitle": "Üç kısa soru — ve hangi paketin en uygun olduğunu öğrenin.",
+    "step": "Soru {current} / {total}",
+    "back": "Geri",
+    "restart": "Yeniden başla",
+    "grade": {
+      "question": "Çocuğunuz kaçıncı sınıfta?",
+      "options": {
+        "primary": "İlkokul (1–4. sınıf)",
+        "lower": "5–7. sınıf",
+        "middle": "8–10. sınıf",
+        "upper": "Lise son sınıflar / Abitur",
+        "vocational": "Meslek okulu / Meslek eğitimi"
+      }
+    },
+    "goal": {
+      "question": "En önemli hedef nedir?",
+      "options": {
+        "grades": "Notları yükseltmek",
+        "exam": "Bitirme sınavını geçmek",
+        "gaps": "Büyük eksikleri kapatmak",
+        "application": "İş / meslek eğitimi başvurusu"
+      }
+    },
+    "subjects": {
+      "question": "Çocuğunuzun kaç derste desteğe ihtiyacı var?",
+      "options": {
+        "one": "1 ders",
+        "two": "2 ders",
+        "three": "3 veya daha fazla ders"
+      }
+    },
+    "result": {
+      "title": "Önerimiz",
+      "reasons": {
+        "once": "Tek bir derste hedefli olarak açığı kapatmak ve notları adım adım yükseltmek için ideal.",
+        "twice": "Çocuğunuzun düzenli ilerlemesi için sürekli destek — birden fazla ders veya yaklaşan bir sınav için mükemmel.",
+        "thrice": "Birden fazla dersteki büyük eksikleri hızla kapatmak için yoğun destek — ders başına en iyi fiyatla.",
+        "coaching": "Başvuru belgeleri, ön yazı ve iş görüşmelerine hazırlık konusunda yardımcı oluyoruz."
+      },
+      "cta": "Ücretsiz deneme dersi talep et",
+      "note": "Bağlayıcı değildir — uygun kapsamı deneme dersinde birlikte konuşuruz.",
+      "message": "Merhaba, ücretsiz bir deneme dersiyle ilgileniyoruz. Teste göre bize uygun olan: {plan}."
+    }
+  },
   "pricing": {
     "sectionTitle": "Fiyatlarımız",
     "subtitle": "Şeffaf ve adil — ne kadar sık, o kadar uygun.",
@@ -105,7 +151,20 @@
         ]
       }
     },
-    "currency": "€"
+    "currency": "€",
+    "calc": {
+      "perSession": "Ders başına ≈ {price} €",
+      "perSessionNote": "Ders başına fiyat, ayda ortalama 4,3 hafta üzerinden hesaplanmıştır.",
+      "message": "Merhaba, {plan} özel dersle (aylık {price} €'dan başlayan) ilgileniyoruz ve ücretsiz bir deneme dersi ayarlamak istiyoruz.",
+      "messageBut": "Muhtemelen Eğitim ve Katılım (BuT) desteğinden yararlanma hakkımız var.",
+      "butBadge": "Eğitim ve Katılım (BuT)",
+      "butQuestion": "Bürgergeld, konut yardımı (Wohngeld) veya çocuk ek ödemesi (Kinderzuschlag) alıyor musunuz?",
+      "yes": "Evet",
+      "no": "Hayır",
+      "butYes": "Bu durumda özel ders masrafları Eğitim ve Katılım (BuT) kapsamında karşılanabilir. Kamu destekli özel ders için tanınmış bir sağlayıcıyız ve süreç hakkında size memnuniyetle bilgi veririz.",
+      "butNo": "Sorun değil — ücretsiz deneme dersinde size uygun paketi birlikte buluruz. İstediğiniz zaman ay sonunda paket değiştirebilir veya iptal edebilirsiniz.",
+      "butCta": "Masrafların karşılanması hakkında bilgi al"
+    }
   },
   "reviews": {
     "sectionTitle": "Veliler ve öğrenciler ne diyor",
